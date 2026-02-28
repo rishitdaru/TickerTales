@@ -1,0 +1,117 @@
+.news-grid-container {
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.grid-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.grid-heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+}
+
+.highlight {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.article-count {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Skeleton Loaders */
+.skeleton-card {
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.skeleton-img {
+    height: 180px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.skeleton-meta,
+.skeleton-title,
+.skeleton-text {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.skeleton-meta {
+    height: 20px;
+    width: 30%;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 100%;
+}
+
+.skeleton-title.short {
+    width: 70%;
+    margin-bottom: 1.5rem;
+}
+
+.skeleton-text {
+    height: 16px;
+    width: 100%;
+}
+
+.skeleton-text.short {
+    width: 80%;
+}
+
+/* Empty & Welcome States */
+.empty-state,
+.welcome-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-top: 2rem;
+}
+
+.empty-icon {
+    width: 4rem;
+    height: 4rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.empty-state h3,
+.welcome-state h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin: 0 0 0.5rem 0;
+}
+
+.empty-state p,
+.welcome-state p {
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
