@@ -8,13 +8,13 @@
 
 <p align="center">
   <strong>Real-time market news and insights at your fingertips.</strong><br>
-  A blisteringly fast, Gen-Z aesthetic React application that delivers instant, high-quality stock market news and equity data without needing a single paid API limit or hidden backend.
+  A blisteringly fast, modern React application that delivers instant, high-quality stock market news and equity data without needing a single paid API limit or hidden backend.
 </p>
 
 ---
 
 ## 🔥 Features
-- 🎨 **Vibrant Gen-Z UI**: Striking high-contrast Cyber-Violet and Neon Cyan theme built with custom glassmorphism, floating cards, and silky smooth keyframe animations.
+- 🎨 **Vibrant UI**: Striking high-contrast Cyber-Violet and Neon Cyan theme built with custom glassmorphism, floating cards, and silky smooth keyframe animations.
 - ⚡ **Lightning Fast Search**: Dynamic live-updating autocomplete dropdown for instantly jumping to millions of global equities and ETFs.
 - 🚫 **Zero Paid APIs**: Completely bypasses paywalls and CORS restrictions using a custom lightweight Vite backend proxy to dynamically scrape data in real-time.
 - 📱 **Fully Responsive**: Flawlessly adapts to any mobile, tablet, or desktop screen without compromising on style.
@@ -33,9 +33,9 @@ TickerTales leverages Yahoo Finance's undocumented public APIs to fetch data ins
 
 Want to run TickerTales locally? It's plug and play.
 
-\`\`\`bash
+```bash
 # Clone the repository
-git clone https://github.com/yourusername/TickerTales.git
+git clone https://github.com/rishitdaru/TickerTales.git
 
 # Navigate into the project
 cd TickerTales
@@ -45,7 +45,7 @@ npm install
 
 # Start the Vite development and scraping server
 npm run dev
-\`\`\`
+```
 
 Then literally just open \`http://localhost:5173\` and start searching!
 
