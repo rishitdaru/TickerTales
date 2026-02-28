@@ -13,6 +13,12 @@
 
 ---
 
+<p align="center">
+  <img src="./assets/preview.png" alt="TickerTales Preview" width="100%" />
+</p>
+
+---
+
 ## 🔥 Features
 - 🎨 **Vibrant UI**: Striking high-contrast Cyber-Violet and Neon Cyan theme built with custom glassmorphism, floating cards, and silky smooth keyframe animations.
 - ⚡ **Lightning Fast Search**: Dynamic live-updating autocomplete dropdown for instantly jumping to millions of global equities and ETFs.
