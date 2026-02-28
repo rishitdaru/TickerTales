@@ -7,6 +7,7 @@ export default function SearchBar({ onSearch }) {
     const [suggestions, setSuggestions] = useState([]);
     const [isFocused, setIsFocused] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
     const wrapperRef = useRef(null);
 
     // Handle click outside to close dropdown
@@ -14,6 +15,7 @@ export default function SearchBar({ onSearch }) {
         function handleClickOutside(event) {
             if (wrapperRef.current && !wrapperRef.current.contains(event.target)) {
                 setIsFocused(false);
+                setActiveIndex(-1);
             }
         }
         document.addEventListener('mousedown', handleClickOutside);
@@ -30,6 +32,7 @@ export default function SearchBar({ onSearch }) {
                 try {
                     const results = await fetchSuggestions(query);
                     setSuggestions(results);
+                    setActiveIndex(-1); // reset selection on new results
                 } catch (e) {
                     setSuggestions([]);
                 } finally {
@@ -37,6 +40,7 @@ export default function SearchBar({ onSearch }) {
                 }
             } else {
                 setSuggestions([]);
+                setActiveIndex(-1);
             }
         };
 
@@ -52,11 +56,35 @@ export default function SearchBar({ onSearch }) {
         setIsFocused(true);
     };
 
+    const handleKeyDown = (e) => {
+        if (!isFocused || suggestions.length === 0) return;
+
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActiveIndex(prev => Math.min(prev + 1, suggestions.length - 1));
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActiveIndex(prev => Math.max(prev - 1, 0));
+        } else if (e.key === 'Enter' && activeIndex >= 0) {
+            e.preventDefault();
+            const selected = suggestions[activeIndex];
+            setQuery(selected.symbol);
+            onSearch(selected.symbol);
+            setIsFocused(false);
+            setActiveIndex(-1);
+            if (document.activeElement) document.activeElement.blur();
+        } else if (e.key === 'Escape') {
+            setIsFocused(false);
+            setActiveIndex(-1);
+        }
+    };
+
     const handleSearch = (e) => {
         e.preventDefault();
         if (query.trim()) {
             onSearch(query.trim().toUpperCase());
             setIsFocused(false);
+            setActiveIndex(-1);
             if (document.activeElement) {
                 document.activeElement.blur();
             }
@@ -67,6 +95,7 @@ export default function SearchBar({ onSearch }) {
         setQuery(symbol);
         onSearch(symbol);
         setIsFocused(false);
+        setActiveIndex(-1);
     };
 
     return (
@@ -82,17 +111,19 @@ export default function SearchBar({ onSearch }) {
                     value={query}
                     onChange={handleInputChange}
                     onFocus={() => setIsFocused(true)}
+                    onKeyDown={handleKeyDown}
                 />
                 <button type="submit" className="search-button">Search</button>
             </form>
 
             {isFocused && query && suggestions.length > 0 && (
                 <div className="search-suggestions glass-panel animate-slide-up">
-                    {suggestions.map((item) => (
+                    {suggestions.map((item, index) => (
                         <div
                             key={item.symbol}
-                            className="suggestion-item"
+                            className={`suggestion-item${index === activeIndex ? ' suggestion-item--active' : ''}`}
                             onClick={() => handleSuggestionClick(item.symbol)}
+                            onMouseEnter={() => setActiveIndex(index)}
                         >
                             <span className="suggestion-symbol">{item.symbol}</span>
                             <span className="suggestion-name">{item.name}</span>
