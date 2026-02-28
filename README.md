@@ -47,8 +47,6 @@ npm install
 npm run dev
 ```
 
-Then literally just open \`http://localhost:5173\` and start searching!
-
 ## 🚧 Roadmap
 - [ ] Add interactive historical stock price charts using lightweight SVG libraries.
 - [ ] Incorporate market sentiment analysis on the fetched news articles.
